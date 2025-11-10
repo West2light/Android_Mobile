@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- EditText for number input -->
+    <EditText
+        android:id="@+id/etNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nhập số nguyên"
+        android:inputType="number"
+        android:text="0"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Container for RadioButtons in 2x3 grid -->
+    <LinearLayout
+        android:id="@+id/radioContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etNumber"
+        android:layout_marginTop="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioOdd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số lẻ"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radioEven"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số chẵn" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioPrime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số nguyên tố" />
+
+            <RadioButton
+                android:id="@+id/radioSquare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số chính phương" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioPerfect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số hoàn hảo" />
+
+            <RadioButton
+                android:id="@+id/radioFibonacci"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số Fibonacci" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ScrollView for the number list -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/radioContainer">
+
+        <LinearLayout
+            android:id="@+id/llNumberList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+    <!-- TextView for "No numbers found" message -->
+    <TextView
+        android:id="@+id/tvNoNumbers"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Không có số nào thỏa mãn"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/radioContainer" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
