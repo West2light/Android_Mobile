@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/studentListFragment">
+
+    <!-- Fragment hiển thị danh sách sinh viên -->
+    <fragment
+        android:id="@+id/studentListFragment"
+        android:name="com.example.ex1.StudentListFragment"
+        android:label="Danh sách sinh viên"
+        tools:layout="@layout/fragment_student_list">
+        
+        <!-- Action để chuyển đến màn hình thêm sinh viên -->
+        <action
+            android:id="@+id/action_studentListFragment_to_addStudentFragment"
+            app:destination="@id/addStudentFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+        
+        <!-- Action để chuyển đến màn hình cập nhật sinh viên -->
+        <action
+            android:id="@+id/action_studentListFragment_to_updateStudentFragment"
+            app:destination="@id/updateStudentFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+
+    <!-- Fragment thêm sinh viên mới -->
+    <fragment
+        android:id="@+id/addStudentFragment"
+        android:name="com.example.ex1.AddStudentFragment"
+        android:label="Thêm sinh viên"
+        tools:layout="@layout/fragment_add_student" />
+
+    <!-- Fragment cập nhật thông tin sinh viên -->
+    <fragment
+        android:id="@+id/updateStudentFragment"
+        android:name="com.example.ex1.UpdateStudentFragment"
+        android:label="Cập nhật thông tin"
+        tools:layout="@layout/fragment_update_student">
+        
+        <!-- Argument để nhận thông tin sinh viên cần cập nhật -->
+        <argument
+            android:name="student"
+            app:argType="com.example.ex1.Student" />
+    </fragment>
+
+</navigation>
