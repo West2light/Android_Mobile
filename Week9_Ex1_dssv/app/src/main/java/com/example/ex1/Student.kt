@@ -7,7 +7,7 @@ import kotlinx.parcelize.Parcelize
 // Sử dụng Parcelable để có thể truyền dữ liệu giữa các Fragment thông qua Safe Args
 @Parcelize
 data class Student(
-    val mssv: String,
+    var mssv: String,
     var hoVaTen: String
 ) : Parcelable
 

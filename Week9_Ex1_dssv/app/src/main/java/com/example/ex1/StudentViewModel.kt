@@ -1,61 +1,58 @@
 package com.example.ex1
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 
 /**
  * ViewModel dùng để quản lý và chia sẻ dữ liệu sinh viên giữa các Fragment
- * Sử dụng LiveData để các Fragment có thể quan sát (observe) sự thay đổi dữ liệu
+ * Sử dụng SQLite database để lưu trữ dữ liệu bền vững
+ * Kế thừa AndroidViewModel để có thể truy cập Application Context
  */
-class StudentViewModel : ViewModel() {
+class StudentViewModel(application: Application) : AndroidViewModel(application) {
+    
+    // Database helper để thao tác với SQLite
+    private val dbHelper: StudentDatabaseHelper = StudentDatabaseHelper(application)
     
     // LiveData private để chỉ ViewModel có thể cập nhật
-    private val _students = MutableLiveData<MutableList<Student>>(mutableListOf())
+    private val _students = MutableLiveData<MutableList<Student>>()
     
     // LiveData public để các Fragment có thể observe
     val students: LiveData<MutableList<Student>> = _students
     
     init {
-        // Khởi tạo dữ liệu mẫu khi ViewModel được tạo
-        initSampleData()
+        // Tải dữ liệu từ database khi ViewModel được khởi tạo
+        loadStudentsFromDatabase()
     }
     
     /**
-     * Khởi tạo danh sách sinh viên mẫu
+     * Tải danh sách sinh viên từ database SQLite
      */
-    private fun initSampleData() {
-        val sampleStudents = mutableListOf(
-            Student("20200001", "Nguyễn Văn A"),
-            Student("20200002", "Trần Thị B"),
-            Student("20200003", "Lê Văn C"),
-            Student("20200004", "Phạm Thị D"),
-            Student("20200005", "Hoàng Văn E"),
-            Student("20200006", "Vũ Thị F"),
-            Student("20200007", "Đặng Văn G"),
-            Student("20200008", "Bùi Thị H"),
-            Student("20200009", "Hồ Văn I")
-        )
-        _students.value = sampleStudents
+    private fun loadStudentsFromDatabase() {
+        _students.value = dbHelper.getAllStudents()
     }
     
     /**
-     * Thêm sinh viên mới vào danh sách
+     * Làm mới dữ liệu từ database
+     * Gọi hàm này sau khi thực hiện các thao tác CRUD để cập nhật UI
+     */
+    fun refreshData() {
+        loadStudentsFromDatabase()
+    }
+    
+    /**
+     * Thêm sinh viên mới vào database
      * @param student Sinh viên cần thêm
      * @return true nếu thêm thành công, false nếu MSSV đã tồn tại
      */
     fun addStudent(student: Student): Boolean {
-        val currentList = _students.value ?: mutableListOf()
-        
-        // Kiểm tra MSSV đã tồn tại chưa
-        if (currentList.any { it.mssv == student.mssv }) {
-            return false
+        val success = dbHelper.addStudent(student)
+        if (success) {
+            // Cập nhật LiveData sau khi thêm thành công
+            refreshData()
         }
-        
-        // Thêm sinh viên mới
-        currentList.add(student)
-        _students.value = currentList // Trigger LiveData update
-        return true
+        return success
     }
     
     /**
@@ -65,25 +62,22 @@ class StudentViewModel : ViewModel() {
      * @return true nếu cập nhật thành công, false nếu không tìm thấy sinh viên
      */
     fun updateStudent(mssv: String, newName: String): Boolean {
-        val currentList = _students.value ?: return false
-        
-        // Tìm sinh viên theo MSSV
-        val student = currentList.find { it.mssv == mssv } ?: return false
-        
-        // Cập nhật họ tên
-        student.hoVaTen = newName
-        _students.value = currentList // Trigger LiveData update
-        return true
+        val success = dbHelper.updateStudent(mssv, newName)
+        if (success) {
+            // Cập nhật LiveData sau khi cập nhật thành công
+            refreshData()
+        }
+        return success
     }
     
     /**
-     * Xóa sinh viên khỏi danh sách
+     * Xóa sinh viên khỏi database
      * @param student Sinh viên cần xóa
      */
     fun deleteStudent(student: Student) {
-        val currentList = _students.value ?: return
-        currentList.remove(student)
-        _students.value = currentList // Trigger LiveData update
+        dbHelper.deleteStudent(student.mssv)
+        // Cập nhật LiveData sau khi xóa
+        refreshData()
     }
     
     /**
@@ -92,6 +86,14 @@ class StudentViewModel : ViewModel() {
      * @return true nếu MSSV đã tồn tại
      */
     fun isStudentExists(mssv: String): Boolean {
-        return _students.value?.any { it.mssv == mssv } ?: false
+        return dbHelper.isStudentExists(mssv)
+    }
+    
+    /**
+     * Đóng database khi ViewModel bị hủy
+     */
+    override fun onCleared() {
+        super.onCleared()
+        dbHelper.close()
     }
 }

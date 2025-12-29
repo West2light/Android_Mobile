@@ -13,12 +13,11 @@ import com.example.ex1.databinding.FragmentUpdateStudentBinding
 
 /**
  * Fragment để cập nhật thông tin sinh viên
- * Sử dụng Data Binding để bind dữ liệu Student với các EditText
  * Nhận thông tin sinh viên từ Safe Args
  */
 class UpdateStudentFragment : Fragment() {
     
-    // Data Binding cho fragment
+    // View Binding cho fragment
     private var _binding: FragmentUpdateStudentBinding? = null
     private val binding get() = _binding!!
     
@@ -27,9 +26,6 @@ class UpdateStudentFragment : Fragment() {
     
     // Nhận argument từ Safe Args (student được truyền từ StudentListFragment)
     private val args: UpdateStudentFragmentArgs by navArgs()
-    
-    // Sinh viên cần cập nhật (copy để không ảnh hưởng trực tiếp đến danh sách)
-    private lateinit var studentToUpdate: Student
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -37,18 +33,18 @@ class UpdateStudentFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentUpdateStudentBinding.inflate(inflater, container, false)
-        
-        // Lấy student từ arguments và tạo bản copy để bind
-        studentToUpdate = args.student.copy()
-        
-        // Gán đối tượng student cho biến trong layout để Data Binding hoạt động
-        binding.student = studentToUpdate
-        
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // Hiển thị thông tin sinh viên lên form
+        binding.editTxtMSSV.setText(args.student.mssv)
+        binding.editTxtHoVaTen.setText(args.student.hoVaTen)
+        
+        // Vô hiệu hóa EditText MSSV (không cho phép sửa MSSV)
+        binding.editTxtMSSV.isEnabled = false
         
         // Thiết lập sự kiện click cho các nút
         setupButtons()
@@ -60,32 +56,23 @@ class UpdateStudentFragment : Fragment() {
     private fun setupButtons() {
         // Nút Cập nhật
         binding.btnUpdate.setOnClickListener {
+            val hoVaTen = binding.editTxtHoVaTen.text.toString().trim()
+            
             // Validate dữ liệu đầu vào
-            if (!validateInput()) {
+            if (hoVaTen.isEmpty()) {
+                Toast.makeText(requireContext(), "Vui lòng nhập họ tên", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             
             // Cập nhật thông tin sinh viên trong ViewModel
-            val success = viewModel.updateStudent(
-                studentToUpdate.mssv,
-                studentToUpdate.hoVaTen.trim()
-            )
+            val success = viewModel.updateStudent(args.student.mssv, hoVaTen)
             
             if (success) {
-                Toast.makeText(
-                    requireContext(),
-                    "Cập nhật thành công",
-                    Toast.LENGTH_SHORT
-                ).show()
-                
+                Toast.makeText(requireContext(), "Cập nhật thành công", Toast.LENGTH_SHORT).show()
                 // Quay lại màn hình danh sách
                 findNavController().navigateUp()
             } else {
-                Toast.makeText(
-                    requireContext(),
-                    "Không tìm thấy sinh viên",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(requireContext(), "Không tìm thấy sinh viên", Toast.LENGTH_SHORT).show()
             }
         }
         
@@ -94,24 +81,6 @@ class UpdateStudentFragment : Fragment() {
             // Quay lại màn hình danh sách
             findNavController().navigateUp()
         }
-    }
-
-    /**
-     * Kiểm tra dữ liệu đầu vào
-     * @return true nếu dữ liệu hợp lệ, false nếu không
-     */
-    private fun validateInput(): Boolean {
-        // Kiểm tra họ tên không được rỗng
-        if (studentToUpdate.hoVaTen.trim().isEmpty()) {
-            Toast.makeText(
-                requireContext(),
-                "Vui lòng nhập họ tên",
-                Toast.LENGTH_SHORT
-            ).show()
-            return false
-        }
-        
-        return true
     }
 
     override fun onDestroyView() {

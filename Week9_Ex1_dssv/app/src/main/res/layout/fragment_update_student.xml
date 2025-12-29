@@ -1,85 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".UpdateStudentFragment">
 
-    <!-- Data Binding: định nghĩa biến student để bind với UI -->
-    <data>
-        <variable
-            name="student"
-            type="com.example.ex1.Student" />
-    </data>
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:text="Cập nhật thông tin sinh viên"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- EditText cho MSSV (read-only) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilMSSV"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp"
-        tools:context=".UpdateStudentFragment">
+        android:layout_height="wrap_content"
+        android:hint="Mã số sinh viên">
 
-        <TextView
-            android:id="@+id/txtTitle"
-            android:layout_width="wrap_content"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/editTxtMSSV"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cập nhật thông tin sinh viên"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:enabled="false"
+            android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- EditText cho MSSV (read-only, không cho phép chỉnh sửa) -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilMSSV"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="0dp"
+    <!-- EditText cho Họ tên -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilHoVaTen"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Họ và tên">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/editTxtHoVaTen"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:hint="Mã số sinh viên"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtTitle">
+            android:inputType="textPersonName" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editTxtMSSV"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:enabled="false"
-                android:inputType="text"
-                android:text="@{student.mssv}" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- EditText cho Họ tên với two-way data binding -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilHoVaTen"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Họ và tên"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tilMSSV">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editTxtHoVaTen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPersonName"
-                android:text="@={student.hoVaTen}" />
-        </com.google.android.material.textfield.TextInputLayout>
+    <!-- Container cho các nút -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
 
         <!-- Nút Cập nhật -->
         <Button
             android:id="@+id/btnUpdate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:layout_marginEnd="8dp"
-            android:text="Cập nhật"
-            app:layout_constraintEnd_toStartOf="@+id/btnCancel"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tilHoVaTen" />
+            android:layout_weight="1"
+            android:text="Cập nhật" />
 
         <!-- Nút Hủy -->
         <Button
@@ -88,12 +73,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="Hủy"
-            app:layout_constraintBottom_toBottomOf="@+id/btnUpdate"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/btnUpdate"
-            app:layout_constraintTop_toTopOf="@+id/btnUpdate" />
+            android:layout_weight="1"
+            android:text="Hủy" />
+    </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</layout>
+</LinearLayout>

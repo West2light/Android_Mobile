@@ -12,19 +12,16 @@ import com.example.ex1.databinding.FragmentAddStudentBinding
 
 /**
  * Fragment để thêm sinh viên mới
- * Sử dụng Data Binding để bind dữ liệu Student với các EditText
+ * Sử dụng View Binding để quản lý view
  */
 class AddStudentFragment : Fragment() {
     
-    // Data Binding cho fragment
+    // View Binding cho fragment
     private var _binding: FragmentAddStudentBinding? = null
     private val binding get() = _binding!!
     
     // ViewModel được chia sẻ giữa các Fragment
     private val viewModel: StudentViewModel by activityViewModels()
-    
-    // Đối tượng Student để bind với form (two-way binding)
-    private val newStudent = Student("", "")
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,8 +29,6 @@ class AddStudentFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentAddStudentBinding.inflate(inflater, container, false)
-        // Gán đối tượng student cho biến trong layout để Data Binding hoạt động
-        binding.student = newStudent
         return binding.root
     }
 
@@ -50,31 +45,29 @@ class AddStudentFragment : Fragment() {
     private fun setupButtons() {
         // Nút Thêm
         binding.btnAdd.setOnClickListener {
+            val mssv = binding.editTxtMSSV.text.toString().trim()
+            val hoVaTen = binding.editTxtHoVaTen.text.toString().trim()
+            
             // Validate dữ liệu đầu vào
-            if (!validateInput()) {
+            if (mssv.isEmpty()) {
+                Toast.makeText(requireContext(), "Vui lòng nhập MSSV", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            
+            if (hoVaTen.isEmpty()) {
+                Toast.makeText(requireContext(), "Vui lòng nhập họ tên", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             
             // Thêm sinh viên vào ViewModel
-            val success = viewModel.addStudent(
-                Student(newStudent.mssv.trim(), newStudent.hoVaTen.trim())
-            )
+            val success = viewModel.addStudent(Student(mssv, hoVaTen))
             
             if (success) {
-                Toast.makeText(
-                    requireContext(),
-                    "Thêm sinh viên thành công",
-                    Toast.LENGTH_SHORT
-                ).show()
-                
+                Toast.makeText(requireContext(), "Thêm sinh viên thành công", Toast.LENGTH_SHORT).show()
                 // Quay lại màn hình danh sách
                 findNavController().navigateUp()
             } else {
-                Toast.makeText(
-                    requireContext(),
-                    "MSSV đã tồn tại",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(requireContext(), "MSSV đã tồn tại", Toast.LENGTH_SHORT).show()
             }
         }
         
@@ -83,34 +76,6 @@ class AddStudentFragment : Fragment() {
             // Quay lại màn hình danh sách
             findNavController().navigateUp()
         }
-    }
-
-    /**
-     * Kiểm tra dữ liệu đầu vào
-     * @return true nếu dữ liệu hợp lệ, false nếu không
-     */
-    private fun validateInput(): Boolean {
-        // Kiểm tra MSSV không được rỗng
-        if (newStudent.mssv.trim().isEmpty()) {
-            Toast.makeText(
-                requireContext(),
-                "Vui lòng nhập MSSV",
-                Toast.LENGTH_SHORT
-            ).show()
-            return false
-        }
-        
-        // Kiểm tra họ tên không được rỗng
-        if (newStudent.hoVaTen.trim().isEmpty()) {
-            Toast.makeText(
-                requireContext(),
-                "Vui lòng nhập họ tên",
-                Toast.LENGTH_SHORT
-            ).show()
-            return false
-        }
-        
-        return true
     }
 
     override fun onDestroyView() {
